@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-02",
-  "fetched_at": "2026-12-02T16:35+05:30",
+  "fetched_at": "2026-12-02T16:55+05:30",
   "auction_source": "https://www.indianspices.com/marketing/price/domestic/daily-price-small.html",
   "auction": {
     "date": "2026-12-02",
@@ -43,149 +43,21 @@
       "max": 3199
     }
   ],
-  "districts_updated": null,
+  "districts_updated": "2026-11-30",
   "districts": [
     {
-      "name": "Thiruvananthapuram",
-      "min": null,
-      "avg": null,
-      "max": null,
-      "change": null,
-      "date": null,
-      "centres": 0,
-      "status": "unavailable"
-    },
-    {
-      "name": "Kollam",
-      "min": null,
-      "avg": null,
-      "max": null,
-      "change": null,
-      "date": null,
-      "centres": 0,
-      "status": "unavailable"
-    },
-    {
-      "name": "Pathanamthitta",
-      "min": null,
-      "avg": null,
-      "max": null,
-      "change": null,
-      "date": null,
-      "centres": 0,
-      "status": "unavailable"
-    },
-    {
-      "name": "Alappuzha",
-      "min": null,
-      "avg": null,
-      "max": null,
-      "change": null,
-      "date": null,
-      "centres": 0,
-      "status": "unavailable"
-    },
-    {
-      "name": "Kottayam",
-      "min": null,
-      "avg": null,
-      "max": null,
-      "change": null,
-      "date": null,
-      "centres": 0,
-      "status": "unavailable"
-    },
-    {
       "name": "Idukki",
-      "min": null,
-      "avg": null,
-      "max": null,
+      "min": 2487.0,
+      "avg": 2876.8,
+      "max": 3364.0,
       "change": null,
-      "date": null,
-      "centres": 0,
-      "status": "unavailable"
-    },
-    {
-      "name": "Ernakulam",
-      "min": null,
-      "avg": null,
-      "max": null,
-      "change": null,
-      "date": null,
-      "centres": 0,
-      "status": "unavailable"
-    },
-    {
-      "name": "Thrissur",
-      "min": null,
-      "avg": null,
-      "max": null,
-      "change": null,
-      "date": null,
-      "centres": 0,
-      "status": "unavailable"
-    },
-    {
-      "name": "Palakkad",
-      "min": null,
-      "avg": null,
-      "max": null,
-      "change": null,
-      "date": null,
-      "centres": 0,
-      "status": "unavailable"
-    },
-    {
-      "name": "Malappuram",
-      "min": null,
-      "avg": null,
-      "max": null,
-      "change": null,
-      "date": null,
-      "centres": 0,
-      "status": "unavailable"
-    },
-    {
-      "name": "Kozhikode",
-      "min": null,
-      "avg": null,
-      "max": null,
-      "change": null,
-      "date": null,
-      "centres": 0,
-      "status": "unavailable"
-    },
-    {
-      "name": "Wayanad",
-      "min": null,
-      "avg": null,
-      "max": null,
-      "change": null,
-      "date": null,
-      "centres": 0,
-      "status": "unavailable"
-    },
-    {
-      "name": "Kannur",
-      "min": null,
-      "avg": null,
-      "max": null,
-      "change": null,
-      "date": null,
-      "centres": 0,
-      "status": "unavailable"
-    },
-    {
-      "name": "Kasaragod",
-      "min": null,
-      "avg": null,
-      "max": null,
-      "change": null,
-      "date": null,
-      "centres": 0,
-      "status": "unavailable"
+      "date": "2026-11-30",
+      "centres": 1,
+      "status": "reported",
+      "source": "https://www.indianspices.com/marketing/price/domestic/daily-price-small.html",
+      "source_note": "Spices Board auctioneer name explicitly identifies this district"
     }
   ],
-  "districts_mean": null,
-  "district_source": "https://ecostat.kerala.gov.in/dataset/71"
+  "district_source": "https://www.indianspices.com/marketing/price/domestic/daily-price-small.html",
+  "districts_mean": 2876.8
 }
