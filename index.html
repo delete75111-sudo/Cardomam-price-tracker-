@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardamom Price Tracker – Kerala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f1;--card:#fff;--ink:#14201a;--mut:#5d6b62;--line:#e1e6dd;--g:#1d6b46;--gt:#e4f2ea;--r:#b3302f;--f:'Inter','Noto Sans Malayalam',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1713;--card:#18231d;--ink:#eef3ee;--mut:#9fb0a5;--line:#273529;--g:#5fcf94;--gt:#1c3427;--r:#ff8a85;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+h1{font-size:1.15rem;margin:0;line-height:1.25}
+h1 small{display:block;font-weight:400;color:var(--mut);font-size:.8rem}
+.lang{display:flex;border:1.5px solid var(--g);border-radius:999px;overflow:hidden;flex-shrink:0}
+.lang button{border:0;background:none;color:var(--g);font:600 .85rem var(--f);padding:7px 13px;cursor:pointer}
+.lang button.on{background:var(--g);color:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.hero{background:var(--g);color:var(--card);border:0}
+.hero .lab{opacity:.9;font-size:.95rem}
+.hero .price{font-size:3.2rem;font-weight:800;line-height:1.1;margin:4px 0}
+.hero .price span{font-size:1.1rem;font-weight:600;opacity:.9}
+.hero .meta{font-size:.75rem;opacity:.82;margin-top:7px}
+.chip{display:inline-block;font-weight:700;font-size:.9rem;padding:3px 11px;border-radius:999px;background:rgba(128,128,128,.28)}
+.spark{margin-top:14px}.spark svg{width:100%;height:auto;display:block}
+.sub{display:flex;gap:10px;margin-bottom:14px}
+.sub .card{flex:1;margin:0;padding:14px}
+.sub .lab{font-size:.78rem;color:var(--mut)}.sub .val{font-size:1.35rem;font-weight:800}
+h2{font-size:1.1rem;margin:22px 2px 4px}
+.asof{font-size:.8rem;color:var(--mut);margin:0 2px 10px}
+.tools{display:flex;gap:8px;margin-bottom:10px}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+input:focus,select:focus{outline:2px solid var(--g);border-color:var(--g)}
+.sort{flex-shrink:0;width:auto;font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .n{font-weight:700}.row .h{font-size:.8rem;color:var(--mut)}
+.row .p{text-align:right;white-space:nowrap}.row .p b{font-size:1.15rem}
+.row .rg{font-size:.75rem;color:var(--mut)}
+.d{font-size:.8rem;font-weight:700;margin-left:6px}.up{color:var(--g)}.dn{color:var(--r)}
+label{display:block;font-size:.85rem;font-weight:600;color:var(--mut);margin:12px 0 5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{margin-top:16px;background:var(--gt);border-radius:14px;padding:14px}
+.res .big{font-size:2rem;font-weight:800;color:var(--g)}.res .sm{font-size:.85rem;color:var(--mut)}
+.note{font-size:.8rem;color:var(--mut);margin-top:18px}.note a{color:var(--g)}
+.empty{padding:16px 0;color:var(--mut);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1><span data-k="title">Cardamom Price</span><small data-k="sub">Kerala · Spices Board e-auction</small></h1>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="bEn" class="on" onclick="setLang('en')">EN</button>
+    <button id="bMl" onclick="setLang('ml')">മലയാളം</button>
+  </div>
+</header>
+
+<section class="card hero">
+  <div class="lab" id="heroLab">…</div>
+  <div class="price"><b id="heroPrice">–</b> <span data-k="kg">/ kg</span></div>
+  <span class="chip" id="chip"></span>
+  <div class="meta" id="fetchInfo"></div>
+  <div class="spark"><svg id="spark" viewBox="0 0 320 90" role="img" aria-label="7-day trend"></svg></div>
+</section>
+
+<div class="sub">
+  <div class="card"><div class="lab" data-k="hi">Highest lot</div><div class="val" id="hiVal">–</div></div>
+  <div class="card"><div class="lab" data-k="wh">Reported district average</div><div class="val" id="whVal">–</div></div>
+</div>
+
+<h2 data-k="dist">Prices by district</h2>
+<p class="asof" id="dAsof"></p>
+<div class="tools">
+  <input id="q" type="search" oninput="renderList()" aria-label="Search">
+  <select id="sort" class="sort" onchange="renderList()" aria-label="Sort">
+    <option value="hi" data-k="sHi">Highest first</option>
+    <option value="az" data-k="sAz">A–Z</option>
+  </select>
+</div>
+<section class="card" id="list" style="padding:4px 16px"></section>
+
+<h2 data-k="calc">What is my lot worth?</h2>
+<section class="card">
+  <label for="cd" data-k="cDist">District</label>
+  <select id="cd" onchange="calc()"></select>
+  <div class="two">
+    <div><label for="cq" data-k="cQty">Quantity (kg)</label><input id="cq" type="number" inputmode="decimal" value="100" min="0" oninput="calc()"></div>
+    <div><label for="cg" data-k="cGrade">Pod size</label>
+      <select id="cg" onchange="calc()">
+        <option value="0.88">6.0–6.5 mm</option>
+        <option value="1" selected>7.0 mm</option>
+        <option value="1.08">7.5 mm</option>
+        <option value="1.18">8.0 mm</option>
+      </select></div>
+  </div>
+  <div class="res">
+    <div class="sm" data-k="cTotal">Estimated value</div>
+    <div class="big" id="cv"></div>
+    <div class="sm" id="cb"></div>
+  </div>
+</section>
+
+<p class="note"><span data-k="disc">Reference prices only. Check the daily auction before you sell.</span>
+<a href="https://www.indianspices.com/marketing/price/domestic/daily-price-small.html" target="_blank" rel="noopener noreferrer" data-k="src">Spices Board daily prices</a> · <a href="https://ecostat.kerala.gov.in/dataset/71" target="_blank" rel="noopener noreferrer">Kerala DES market data</a></p>
+</div>
+
+<script>
+/* Names and hubs for each district. The numbers come from prices.json. */
+const N={
+'Idukki':['ഇടുക്കി','Puttady / Kumily','പുറ്റടി / കുമളി'],
+'Wayanad':['വയനാട്','Kalpetta / Sulthan Bathery','കൽപ്പറ്റ / സുൽത്താൻ ബത്തേരി'],
+'Palakkad':['പാലക്കാട്','Palakkad / Mannarkkad','പാലക്കാട് / മണ്ണാർക്കാട്'],
+'Kottayam':['കോട്ടയം','Kanjirappally / Pala','കാഞ്ഞിരപ്പള്ളി / പാലാ'],
+'Ernakulam':['എറണാകുളം','Kochi / Mattancherry','കൊച്ചി / മട്ടാഞ്ചേരി'],
+'Pathanamthitta':['പത്തനംതിട്ട','Ranni / Thiruvalla','റാന്നി / തിരുവല്ല'],
+'Thrissur':['തൃശ്ശൂർ','Thrissur / Chalakudy','തൃശ്ശൂർ / ചാലക്കുടി'],
+'Kozhikode':['കോഴിക്കോട്','Valiyangadi','വലിയങ്ങാടി'],
+'Malappuram':['മലപ്പുറം','Manjeri / Nilambur','മഞ്ചേരി / നിലമ്പൂർ'],
+'Alappuzha':['ആലപ്പുഴ','Alappuzha / Kayamkulam','ആലപ്പുഴ / കായംകുളം'],
+'Kollam':['കൊല്ലം','Punalur / Kollam','പുനലൂർ / കൊല്ലം'],
+'Thiruvananthapuram':['തിരുവനന്തപുരം','Chalai Market','ചാല കമ്പോളം'],
+'Kannur':['കണ്ണൂർ','Kannur / Thalassery','കണ്ണൂർ / തലശ്ശേരി'],
+'Kasaragod':['കാസർഗോഡ്','Kasaragod / Kanhangad','കാസർഗോഡ് / കാഞ്ഞങ്ങാട്']};
+const T={en:{title:'Cardamom Price',sub:'Kerala · Spices Board e-auction',kg:'/ kg',hi:'Highest lot',wh:'Reported district average',dist:'Prices by district',sHi:'Highest first',sAz:'A–Z',calc:'What is my lot worth?',cDist:'District',cQty:'Quantity (kg)',cGrade:'Pod size',cTotal:'Estimated value',disc:'District prices are actual reported wholesale observations from Kerala DES. A district is left blank when no matching cardamom report is available. ',src:'Spices Board daily prices',ph:'Search district…',lab:'Auction average',vs:'vs',asof:'Latest district report',last:'Last auction',fetched:'Prices checked',none:'No district found',band:'Reported range',unavailable:'No current cardamom price reported',centres:'market centre(s)',err:'Could not load prices. Please try again later.'},
+ml:{title:'ഏലക്ക വില',sub:'കേരളം · സ്പൈസസ് ബോർഡ് ഇ-ലേലം',kg:'/ കിലോ',hi:'ഉയർന്ന ലോട്ട് വില',wh:'റിപ്പോർട്ട് ചെയ്ത ജില്ലാ ശരാശരി',dist:'റിപ്പോർട്ട് ചെയ്ത ജില്ല തിരിച്ചുള്ള ഏലക്ക വില',sHi:'കൂടിയത് ആദ്യം',sAz:'അക്ഷരക്രമം',calc:'എന്റെ ഏലക്കയുടെ മൂല്യം',cDist:'ജില്ല',cQty:'അളവ് (കിലോ)',cGrade:'കായ വലിപ്പം',cTotal:'ഏകദേശ മൂല്യം',disc:'ജില്ലാ വിലകൾ കേരള DES-ൽ നിന്നുള്ള യഥാർത്ഥ മൊത്തവ്യാപാര റിപ്പോർട്ടുകളാണ്. ഏലക്ക വില റിപ്പോർട്ട് ലഭ്യമല്ലാത്ത ജില്ലകൾക്ക് വില കാണിക്കില്ല. ',src:'സ്പൈസസ് ബോർഡ് ദൈനംദിന വില',ph:'ജില്ല തിരയുക…',lab:'ലേല ശരാശരി',vs:'താരതമ്യം',asof:'ഏറ്റവും പുതിയ ജില്ലാ റിപ്പോർട്ട്',last:'അവസാന ലേലം',fetched:'വില പരിശോധിച്ചത്',none:'ജില്ല കണ്ടെത്തിയില്ല',band:'റിപ്പോർട്ട് ചെയ്ത പരിധി',unavailable:'നിലവിലെ ഏലക്ക വില റിപ്പോർട്ട് ലഭ്യമല്ല',centres:'വിപണികേന്ദ്രം(കൾ)',err:'വില ലഭ്യമായില്ല. പിന്നീട് ശ്രമിക്കുക.'}};
+let L='en',P=null;
+const $=id=>document.getElementById(id);
+const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+const fd=s=>new Date(s+'T00:00:00').toLocaleDateString(L==='ml'?'ml-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'});
+const nm=x=>L==='ml'&&N[x.name]?N[x.name][0]:x.name;
+const hb=x=>N[x.name]?N[x.name][L==='ml'?2:1]:'';
+
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  $('bEn').classList.toggle('on',l==='en');$('bMl').classList.toggle('on',l==='ml');
+  document.querySelectorAll('[data-k]').forEach(e=>{const v=T[l][e.dataset.k];if(v)e.textContent=v});
+  $('q').placeholder=T[l].ph;
+  if(P)draw();
+}
+
+function draw(){
+  const a=P.auction,t=T[L],d=a.avg-a.prev_avg;
+  $('heroLab').textContent=t.lab+' · '+t.last+': '+fd(a.date);
+  $('fetchInfo').textContent=P.fetched_at?t.fetched+': '+new Date(P.fetched_at).toLocaleString(L==='ml'?'ml-IN':'en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
+  $('heroPrice').textContent=inr(a.avg);
+  $('chip').textContent=(d>=0?'▲ +':'▼ ')+inr(d)+' '+t.vs+' '+fd(a.prev_date);
+  $('hiVal').textContent=inr(a.max);
+  $('whVal').textContent=P.districts_mean?inr(P.districts_mean):'–';
+  $('dAsof').textContent=P.districts_updated?t.asof+' '+fd(P.districts_updated):'';
+  const cur=$('cd').value||'0';
+  $('cd').innerHTML=P.districts.map((x,i)=>`<option value="${i}" ${x.avg==null?'disabled':''}>${nm(x)}</option>`).join('');
+  $('cd').disabled=!P.districts.some(x=>x.avg!=null);
+  $('cd').value=cur;
+  spark();renderList();calc();
+}
+
+function spark(){
+  const R=P.trend.map(x=>x.avg),W=320,H=90,p=8,mn=Math.min(...R)-10,mx=Math.max(...R)+10;
+  const x=i=>p+i*(W-2*p)/Math.max(1,R.length-1),y=v=>10+(H-34)*(1-(v-mn)/(mx-mn));
+  const pts=R.map((v,i)=>x(i)+','+y(v)).join(' ');
+  const f=fd(P.trend[0].d),l=fd(P.trend[R.length-1].d);
+  $('spark').innerHTML=`<polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+  <circle cx="${x(R.length-1)}" cy="${y(R[R.length-1])}" r="5" fill="currentColor"/>
+  <text x="${p}" y="${H-6}" font-size="11" fill="currentColor" opacity=".85">${f}</text>
+  <text x="${W-p}" y="${H-6}" font-size="11" fill="currentColor" opacity=".85" text-anchor="end">${l}</text>`;
+}
+
+function renderList(){
+  if(!P)return;
+  const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
+  const r=P.districts.filter(x=>!q||(x.name+hb(x)+nm(x)).toLowerCase().includes(q));
+  r.sort((a,b)=>s==='hi'?((b.avg??-1)-(a.avg??-1)):a.name.localeCompare(b.name));
+  $('list').innerHTML=r.length?r.map(x=>{
+    if(x.avg==null)return `<div class="row"><div><div class="n">${nm(x)}</div><div class="h">${hb(x)}</div></div><div class="p"><span class="rg">${T[L].unavailable}</span></div></div>`;
+    const up=x.change==null?null:x.change>=0;
+    return `<div class="row"><div><div class="n">${nm(x)}</div><div class="h">${x.centres||1} ${T[L].centres} · ${fd(x.date||P.districts_updated)}</div></div>
+    <div class="p"><b>${inr(x.avg)}</b>${x.change==null?'':`<span class="d ${up?'up':'dn'}">${up?'▲ +':'▼ '}${Math.abs(x.change).toFixed(1)}%</span>`}<div class="rg">${inr(x.min)} – ${inr(x.max)}</div></div></div>`}).join(''):`<div class="empty">${T[L].none}</div>`;
+}
+
+function calc(){
+  if(!P||!P.districts.some(x=>x.avg!=null)){ $('cv').textContent='–'; $('cb').textContent=T[L].unavailable; return; }
+  const x=P.districts[+$('cd').value||0];
+  if(!x||x.avg==null){$('cv').textContent='–';$('cb').textContent=T[L].unavailable;return;}
+  const g=parseFloat($('cg').value),q=Math.max(0,parseFloat($('cq').value)||0);
+  $('cv').textContent=inr(q*x.avg*g);
+  $('cb').textContent=T[L].band+': '+inr(q*x.min*g)+' – '+inr(q*x.max*g);
+}
+
+setLang('en');
+fetch('prices.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{P=j;draw()})
+ .catch(()=>{$('heroLab').textContent=T[L].err});
+</script>
+</body>
+</html>
