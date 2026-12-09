@@ -1,27 +1,17 @@
 {
   "updated": "2026-12-09",
-  "fetched_at": "2026-12-09T14:00+05:30",
+  "fetched_at": "2026-12-09T20:47+05:30",
   "auction_source": "https://www.indianspices.com/marketing/price/domestic/daily-price-small.html",
   "auction": {
     "date": "2026-12-09",
-    "avg": 2684,
-    "max": 3104,
+    "avg": 2694,
+    "max": 3322,
     "prev_date": "2026-12-08",
     "prev_avg": 2652,
-    "quantity_sold": 49624.0,
-    "auction_count": 1
+    "quantity_sold": 105590.8,
+    "auction_count": 2
   },
   "trend": [
-    {
-      "d": "2026-12-02",
-      "avg": 2755,
-      "max": 3251
-    },
-    {
-      "d": "2026-12-03",
-      "avg": 2768,
-      "max": 3213
-    },
     {
       "d": "2026-12-04",
       "avg": 2783,
@@ -44,19 +34,19 @@
     },
     {
       "d": "2026-12-09",
-      "avg": 2684,
-      "max": 3104
+      "avg": 2694,
+      "max": 3322
     }
   ],
-  "districts_updated": "2026-12-04",
+  "districts_updated": "2026-12-09",
   "districts": [
     {
       "name": "Idukki",
-      "min": 2494.0,
-      "avg": 2736.41,
-      "max": 3502.0,
+      "min": 2354.0,
+      "avg": 2702.7,
+      "max": 3322.0,
       "change": null,
-      "date": "2026-12-04",
+      "date": "2026-12-09",
       "centres": 1,
       "status": "reported",
       "source": "https://www.indianspices.com/marketing/price/domestic/daily-price-small.html",
@@ -64,5 +54,5 @@
     }
   ],
   "district_source": "https://www.indianspices.com/marketing/price/domestic/daily-price-small.html",
-  "districts_mean": 2736.41
+  "districts_mean": 2702.7
 }
