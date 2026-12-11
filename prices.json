@@ -1,22 +1,17 @@
 {
-  "updated": "2026-12-10",
-  "fetched_at": "2026-12-10T20:51+05:30",
+  "updated": "2026-12-11",
+  "fetched_at": "2026-12-11T20:41+05:30",
   "auction_source": "https://www.indianspices.com/marketing/price/domestic/daily-price-small.html",
   "auction": {
-    "date": "2026-12-10",
-    "avg": 2682,
-    "max": 3519,
-    "prev_date": "2026-12-09",
-    "prev_avg": 2694,
-    "quantity_sold": 126160.4,
+    "date": "2026-12-11",
+    "avg": 2608,
+    "max": 3313,
+    "prev_date": "2026-12-10",
+    "prev_avg": 2682,
+    "quantity_sold": 67889.5,
     "auction_count": 2
   },
   "trend": [
-    {
-      "d": "2026-12-05",
-      "avg": 2724,
-      "max": 3522
-    },
     {
       "d": "2026-12-07",
       "avg": 2711,
@@ -36,6 +31,11 @@
       "d": "2026-12-10",
       "avg": 2682,
       "max": 3519
+    },
+    {
+      "d": "2026-12-11",
+      "avg": 2608,
+      "max": 3313
     }
   ],
   "districts_updated": "2026-12-09",
